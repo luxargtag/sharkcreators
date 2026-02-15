@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shark Content Creators</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: radial-gradient(circle at center, #0ea5e9 0%, #001018 70%);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 600px;
+        background: rgba(0,0,0,0.45);
+        backdrop-filter: blur(10px);
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    h1 {
+        text-align: center;
+        margin: 5px 0;
+    }
+
+    p {
+        text-align: center;
+        opacity: 0.8;
+        margin-bottom: 20px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(0,0,0,0.4);
+        color: white;
+        outline: none;
+        font-size: 14px;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        background: #38bdf8;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.03);
+        background: #7dd3fc;
+    }
+
+    .success {
+        text-align: center;
+        margin-top: 10px;
+        color: #7CFF7C;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Shark Content Creators</h1>
+    <p>Apply below to join the team</p>
+
+    <form id="appForm">
+        <input type="text" id="name" placeholder="Your Name / Channel Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="reason" placeholder="Why DO u want to join us" required></textarea>
+        <textarea id="extra" placeholder="Anything else we should know?"></textarea>
+        <button type="submit">Submit Application</button>
+    </form>
+
+    <div class="success" id="successMsg">Application sent 🔥</div>
+</div>
+
+<script>
+const webhookURL = "https://discord.com/api/webhooks/1472405862474711114/bTcukH1nxSaTFtTBaX6y4xq649Hrkv1HAOi1h0JZvxC1F02GNEtP5PWSm4EzYKZS137D";
+
+document.getElementById("appForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const reason = document.getElementById("reason").value;
+    const extra = document.getElementById("extra").value;
+
+    const payload = {
+        content:
+        "**New Shark Content Creators Application**\n\n" +
+        "**Name:** " + name + "\n" +
+        "**Email:** " + email + "\n" +
+        "**Why they want to join:** " + reason + "\n" +
+        "**Extra Info:** " + extra
+    };
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    }).then(() => {
+        document.getElementById("successMsg").style.display = "block";
+        document.getElementById("appForm").reset();
+    }).catch(err => alert("Something broke, try again."));
+});
+</script>
+
+</body>
+</html>
